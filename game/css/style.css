@@ -1,0 +1,112 @@
+/* Moth & Moon：深梅紫夜色 + 黄铜色点缀的奇珍店界面 */
+* { box-sizing: border-box; }
+:root {
+  --bg: #1b1026; --panel: #2a183d; --panel2: #35204d; --ink: #f6ead2;
+  --muted: #c9b3d9; --brass: #e8b45a; --mint: #7fe3b1; --rose: #ff8fa3;
+  --line: rgba(232, 180, 90, .35);
+}
+html, body { margin: 0; min-height: 100%; }
+body {
+  font-family: Georgia, "Times New Roman", serif; color: var(--ink);
+  background:
+    radial-gradient(900px 500px at 15% -10%, #4a2566 0, transparent 60%),
+    radial-gradient(800px 480px at 90% 0%, #173a4d 0, transparent 55%),
+    linear-gradient(180deg, #241335, var(--bg) 70%);
+  padding: 18px 14px 26px;
+}
+#app { max-width: 1220px; margin: 0 auto; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.moon {
+  width: 52px; height: 52px; border-radius: 50%; flex: none;
+  background: radial-gradient(circle at 68% 38%, transparent 26px, #f3cf7d 27px);
+  filter: drop-shadow(0 0 12px rgba(243, 207, 125, .55));
+}
+h1 { margin: 0; font-size: 40px; letter-spacing: .5px; font-weight: 600; }
+h1 span { color: var(--brass); font-style: italic; }
+.brand p { margin: 2px 0 0; color: var(--muted); font-style: italic; font-size: 15px; }
+.hud { display: flex; gap: 10px; flex-wrap: wrap; }
+.chip {
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line); border-radius: 14px; padding: 7px 16px 9px;
+  min-width: 92px; text-align: center; box-shadow: 0 6px 18px rgba(0,0,0,.35);
+}
+.chip label { display: block; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.chip strong { font-size: 26px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.chip.remaining { border-color: var(--brass); background: linear-gradient(180deg, #5a3a17, #3d2712); }
+.chip.remaining strong { color: #ffd98a; font-size: 34px; }
+.chip.time { min-width: 132px; }
+.bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; margin-top: 3px; }
+.bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--mint), var(--brass)); transition: width .3s linear; }
+.bar i.low { background: linear-gradient(90deg, var(--rose), #ff5d5d); }
+#mistakes { color: var(--rose); letter-spacing: 2px; font-size: 20px; }
+#scenes { display: flex; gap: 8px; margin: 16px 0 12px; flex-wrap: wrap; }
+#scenes button {
+  flex: 1 1 150px; padding: 9px 8px; border-radius: 12px; cursor: pointer;
+  background: rgba(53, 32, 77, .65); color: var(--muted); border: 1px solid rgba(201,179,217,.25);
+  font: inherit; font-size: 14.5px; transition: all .15s;
+}
+#scenes button small { display: block; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; opacity: .75; }
+#scenes button:hover { color: var(--ink); border-color: var(--line); transform: translateY(-1px); }
+#scenes button.active { background: linear-gradient(180deg, #6b4420, #4a2d14); color: #ffe3ae; border-color: var(--brass); }
+#scenes button.done::after { content: " ✓"; color: var(--mint); }
+.stage-wrap { position: relative; }
+canvas#stage {
+  width: 100%; height: auto; display: block; border-radius: 20px;
+  border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(0,0,0,.55), inset 0 0 0 6px rgba(0,0,0,.2);
+  background: #140a20; cursor: crosshair; touch-action: manipulation;
+}
+#toast {
+  position: absolute; left: 50%; top: 18px; transform: translate(-50%, -8px);
+  background: rgba(20, 10, 32, .88); border: 1px solid var(--brass); color: #ffe3ae;
+  padding: 8px 18px; border-radius: 999px; font-size: 16px; opacity: 0; pointer-events: none;
+  transition: all .25s; white-space: nowrap;
+}
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#overlay {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 20px;
+  background: rgba(16, 7, 26, .55); backdrop-filter: blur(2px);
+}
+#overlay[hidden] { display: none; }
+.card {
+  text-align: center; padding: 30px 44px; border-radius: 20px; max-width: 480px;
+  background: linear-gradient(180deg, #3a2158, #27163f); border: 1px solid var(--brass);
+  box-shadow: 0 30px 70px rgba(0,0,0,.6);
+}
+#overlay-stars { font-size: 44px; color: var(--brass); letter-spacing: 8px; text-shadow: 0 0 18px rgba(232,180,90,.7); }
+.card h2 { margin: 6px 0; font-size: 32px; }
+.card p { color: var(--muted); font-size: 16.5px; line-height: 1.5; }
+.row { display: flex; gap: 10px; justify-content: center; margin-top: 16px; }
+.controls {
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  margin-top: 14px; flex-wrap: wrap;
+}
+.found-wrap { display: flex; align-items: center; gap: 14px; font-size: 16px; }
+#scene-name { font-style: italic; color: #ffe3ae; font-size: 18px; }
+#dots { display: flex; gap: 6px; }
+#dots i {
+  width: 15px; height: 15px; border-radius: 50%; border: 2px solid var(--brass);
+  display: grid; place-items: center; font-size: 10px; color: #1b1026; font-style: normal;
+}
+#dots i.on { background: var(--mint); border-color: var(--mint); }
+#found-label { color: var(--muted); }
+.buttons { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+button, select {
+  font: inherit; font-size: 15px; color: var(--ink); cursor: pointer;
+  background: linear-gradient(180deg, var(--panel2), var(--panel));
+  border: 1px solid var(--line); border-radius: 11px; padding: 9px 15px;
+}
+button:hover, select:hover { border-color: var(--brass); }
+button:active, button.held { background: linear-gradient(180deg, #6b4420, #4a2d14); color: #ffe3ae; }
+button.primary { background: linear-gradient(180deg, #8a5a22, #65400f); color: #fff3d6; border-color: var(--brass); }
+button:disabled { opacity: .45; cursor: default; }
+.difficulty { color: var(--muted); display: flex; gap: 7px; align-items: center; }
+footer {
+  margin-top: 16px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  color: var(--muted); font-size: 14.5px;
+}
+kbd {
+  background: #12081e; border: 1px solid rgba(201,179,217,.4); border-bottom-width: 2px;
+  border-radius: 5px; padding: 0 6px; font-family: inherit; color: var(--ink);
+}
+@media (max-width: 760px) { h1 { font-size: 30px; } .chip { min-width: 74px; } }
