@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moth &amp; Moon — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <div class="brand">
+      <div class="moon" aria-hidden="true"></div>
+      <div>
+        <h1>Moth <span>&amp;</span> Moon</h1>
+        <p>A travelling curiosity shop · spot the difference</p>
+      </div>
+    </div>
+    <div class="hud" role="status" aria-label="Game status">
+      <div class="chip remaining"><label>Remaining</label><strong id="remaining">8</strong></div>
+      <div class="chip"><label>Score</label><strong id="score">0</strong></div>
+      <div class="chip"><label>Streak</label><strong id="streak">×1</strong></div>
+      <div class="chip"><label>Mistakes</label><strong id="mistakes">♥♥♥♥♥</strong></div>
+      <div class="chip time"><label>Time</label><strong id="clock">3:00</strong>
+        <div class="bar"><i id="timebar"></i></div>
+      </div>
+    </div>
+  </header>
+
+  <nav id="scenes" aria-label="Choose a scene"></nav>
+
+  <section class="stage-wrap">
+    <canvas id="stage" width="1180" height="512" aria-label="Two near-identical pictures. Click a difference in either picture."></canvas>
+    <div id="toast" aria-live="polite"></div>
+    <div id="overlay" hidden>
+      <div class="card">
+        <div id="overlay-stars">★★★</div>
+        <h2 id="overlay-title">Scene complete</h2>
+        <p id="overlay-text"></p>
+        <div class="row">
+          <button id="overlay-next" class="primary">Next scene →</button>
+          <button id="overlay-replay">Replay</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <div class="found-wrap">
+      <span id="scene-name">The Botanist's Window</span>
+      <div id="dots" aria-label="Differences found"></div>
+      <span id="found-label">0 of 8 found</span>
+    </div>
+    <div class="buttons">
+      <button id="hint" title="Pulse around a hidden difference (H)">✦ Hint <b id="hints-left">3</b></button>
+      <button id="blink" title="Hold to flip the right picture between versions (B)">◐ Blink lens</button>
+      <button id="magnify" title="Magnifier follows your mouse (M)">⌕ Magnifier</button>
+      <button id="pause" title="Pause (P)">❚❚ Pause</button>
+      <button id="restart" title="Restart scene (R)">↻ Restart</button>
+      <label class="difficulty">Mode
+        <select id="difficulty">
+          <option value="relaxed">Relaxed · 5:00</option>
+          <option value="classic" selected>Classic · 3:00</option>
+          <option value="expert">Expert · 1:45</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <footer>
+    <span>Click a difference in <b>either</b> picture. Wrong clicks cost 5 seconds and a heart.</span>
+    <span class="keys">Keys <kbd>1</kbd>–<kbd>6</kbd> scenes · <kbd>H</kbd> hint · hold <kbd>B</kbd> blink · <kbd>M</kbd> magnifier · <kbd>P</kbd> pause · arrows + <kbd>Enter</kbd> mark</span>
+  </footer>
+</main>
+<script type="module" src="src/game.js"></script>
+</body>
+</html>
